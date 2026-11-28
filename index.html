@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ApexSports — 体育门户 UI 视觉设计提案（3套美学方向 · 多页面可交互）</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface2: #eef1f6;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --accent: #0ea5e9;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(14, 165, 233, 0.12);
+    --badge: #10b981;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="arena"] {
+    --bg: #090d16;
+    --surface: #111827;
+    --surface2: #1a2438;
+    --ink: #f8fafc;
+    --muted: #94a3b8;
+    --line: #23304a;
+    --accent: #f59e0b;
+    --accent-ink: #090d16;
+    --accent-soft: rgba(245, 158, 11, 0.14);
+    --badge: #34d399;
+    --radius: 10px;
+    --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  }
+  [data-theme="club"] {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --surface2: #f4f4f5;
+    --ink: #18181b;
+    --muted: #71717a;
+    --line: #e4e4e7;
+    --accent: #e11d48;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(225, 29, 72, 0.10);
+    --badge: #2563eb;
+    --radius: 20px;
+    --shadow: 0 12px 32px rgba(24, 24, 27, 0.07);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    transition: background .25s ease, color .25s ease;
+  }
+  /* Studio Control Bar */
+  .studio-bar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(15, 23, 42, 0.94); color: #f8fafc;
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 20px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 13px;
+  }
+  .studio-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .studio-label { color: #94a3b8; font-weight: 600; margin-right: 4px; }
+  .pill-btn {
+    border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06);
+    color: #e2e8f0; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 12px; font-weight: 600;
+  }
+  .pill-btn.active { background: #38bdf8; color: #082f49; border-color: #38bdf8; }
+
+  /* Preview Frame */
+  .canvas-outer { padding: 24px 16px 48px; display: flex; justify-content: center; }
+  .viewport {
+    width: 100%; max-width: 1180px; transition: max-width .3s ease;
+    background: var(--bg); border-radius: 18px;
+  }
+  .viewport.mobile {
+    max-width: 410px; border: 8px solid #1e293b; border-radius: 34px; padding: 14px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.28); overflow: hidden;
+  }
+
+  /* Site Navbar */
+  .site-nav {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    box-shadow: var(--shadow); margin-bottom: 18px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: var(--accent-ink);
+    display: grid; place-items: center; font-weight: 900; font-size: 15px;
+  }
+  .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .nav-link {
+    padding: 7px 14px; border-radius: 9px; border: none; background: transparent;
+    color: var(--muted); font-weight: 600; font-size: 13.5px; cursor: pointer;
+  }
+  .nav-link.active { background: var(--accent-soft); color: var(--accent); }
+  .cta-btn {
+    background: var(--accent); color: var(--accent-ink); border: none; border-radius: 10px;
+    padding: 9px 16px; font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 28px; box-shadow: var(--shadow); margin-bottom: 18px;
+    display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: center;
+  }
+  .viewport.mobile .hero { grid-template-columns: 1fr; padding: 18px; }
+  @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700;
+  }
+  .hero h1 { margin: 12px 0 10px; font-size: 32px; line-height: 1.18; letter-spacing: -0.025em; }
+  .viewport.mobile .hero h1 { font-size: 23px; }
+  .hero p { margin: 0 0 18px; color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+
+  /* Featured Match Card */
+  .match-card {
+    background: var(--surface2); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px;
+  }
+  .match-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+  .live-dot { display: inline-flex; align-items: center; gap: 5px; color: var(--badge); font-weight: 700; }
+  .live-dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--badge); }
+  .score-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; text-align: center; }
+  .team { display: flex; flex-direction: column; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; }
+  .score-num { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+  .stat-bars { margin-top: 16px; display: grid; gap: 8px; font-size: 12px; }
+  .bar-row { display: grid; grid-template-columns: 42px 1fr 42px; align-items: center; gap: 8px; }
+  .bar-track { height: 7px; border-radius: 999px; background: var(--line); overflow: hidden; display: flex; }
+  .bar-fill { background: var(--accent); height: 100%; }
+
+  /* Section Grid */
+  .section-head { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 12px; }
+  .section-head h2 { margin: 0; font-size: 18px; }
+  .cards3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px; box-shadow: var(--shadow);
+  }
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+    background: var(--accent-soft); color: var(--accent); margin-bottom: 8px;
+  }
+  .card h3 { margin: 4px 0 6px; font-size: 16px; }
+  .card p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+
+  /* Standings Table */
+  .table-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow-x: auto; box-shadow: var(--shadow);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; background: var(--surface2); }
+  tr:last-child td { border-bottom: none; }
+
+  /* Token Drawer */
+  .token-panel {
+    margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px; box-shadow: var(--shadow);
+  }
+  pre {
+    margin: 10px 0 0; padding: 12px; border-radius: 10px; background: #0f172a; color: #e2e8f0;
+    font-size: 12px; overflow-x: auto;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body data-theme="swiss">
+  <div class="studio-bar">
+    <div class="studio-group">
+      <span class="studio-label">视觉风格切换:</span>
+      <button class="pill-btn active" data-theme-btn="swiss">① 极简编辑风 (浅色高净度)</button>
+      <button class="pill-btn" data-theme-btn="arena">② 职业赛场风 (暗夜流金)</button>
+      <button class="pill-btn" data-theme-btn="club">③ 现代俱乐部风 (活力圆角)</button>
+    </div>
+    <div class="studio-group">
+      <span class="studio-label">设备视口:</span>
+      <button class="pill-btn active" id="vp-desktop">桌面端 1180px</button>
+      <button class="pill-btn" id="vp-mobile">移动端 390px</button>
+    </div>
+  </div>
+
+  <div class="canvas-outer">
+    <div class="viewport" id="viewport">
+      <nav class="site-nav">
+        <div class="brand">
+          <div class="brand-mark">AS</div>
+          <span>APEX SPORTS</span>
+        </div>
+        <div class="nav-links">
+          <button class="nav-link active" data-page="home">赛事首页</button>
+          <button class="nav-link" data-page="schedule">赛程与积分榜</button>
+          <button class="nav-link" data-page="articles">深度战报</button>
+        </div>
+        <button class="cta-btn" id="btn-copy-tokens">复制当前 Design Token</button>
+      </nav>
+
+      <!-- PAGE: HOME -->
+      <div id="page-home">
+        <section class="hero">
+          <div>
+            <span class="eyebrow">2026 赛季 · 实时赛事中心与社区门户</span>
+            <h1>清晰克制的排版层级，让比分、赛程与深度战报一眼可读</h1>
+            <p>专为轻量级体育资讯 / 赛事门户设计的页面架构：主视觉聚焦焦点战况，次级栅格承载资讯与赛程入口，全站基于统一 CSS Token 构建，方便前端直接对接后台接口（.NET / Node / React 均可零改造成本落地）。</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="cta-btn" onclick="document.querySelector('[data-page=schedule]').click()">查看完整赛程积分</button>
+              <button class="nav-link" style="border:1px solid var(--line);" onclick="document.querySelector('[data-page=articles]').click()">浏览编辑精选</button>
+            </div>
+          </div>
+
+          <div class="match-card">
+            <div class="match-meta">
+              <span>英超第 14 轮 · 焦点战</span>
+              <span class="live-dot">LIVE 74'</span>
+            </div>
+            <div class="score-row">
+              <div class="team">
+                <svg width="42" height="42" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#0ea5e9" opacity=".18"/><path d="M20 7 L31 13 V23 C31 29 20 34 20 34 C20 34 9 29 9 23 V13 Z" fill="none" stroke="currentColor" stroke-width="2.2"/><text x="20" y="24" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor">FC</text></svg>
+                <span>Northbridge</span>
+              </div>
+              <div class="score-num">2 : 1</div>
+              <div class="team">
+                <svg width="42" height="42" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#f59e0b" opacity=".18"/><polygon points="20,6 32,14 28,31 12,31 8,14" fill="none" stroke="currentColor" stroke-width="2.2"/><text x="20" y="24" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor">UTD</text></svg>
+                <span>Harbor Utd</span>
+              </div>
+            </div>
+            <div class="stat-bars">
+              <div class="bar-row"><span>58%</span><div class="bar-track"><div class="bar-fill" style="width:58%"></div></div><span style="text-align:right">42%</span></div>
+              <div style="text-align:center;color:var(--muted);font-size:11px;margin-top:-4px;">控球率对比 · 射正 7 : 4</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="section-head">
+          <h2>今日焦点赛程</h2>
+          <span style="font-size:12.5px;color:var(--muted);">支持足球 / 篮球 / 综合赛事卡片复用</span>
+        </div>
+        <div class="cards3">
+          <article class="card">
+            <span class="tag">篮球 · 常规赛</span>
+            <h3>Metro Lions 108 - 102 Bay Sharks</h3>
+            <p>第四节最后 2 分钟连续命中两记底角三分，主队防守效率升至联盟第 3。</p>
+          </article>
+          <article class="card">
+            <span class="tag">网球 · 巡回赛</span>
+            <h3>半决赛对阵时间表公布（含场地与直播入口）</h3>
+            <p>中心球场 19:30 开打，页面内置本地时区自动转换与赛前提醒状态位。</p>
+          </article>
+          <article class="card">
+            <span class="tag">专栏 · 战术复盘</span>
+            <h3>高位逼抢下的肋部空当利用：本轮三场经典转换</h3>
+            <p>图文混排卡片采用 1.65 舒适行距与固定纵横比占位，移动端自动单栏折叠。</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- PAGE: SCHEDULE -->
+      <div id="page-schedule" class="hidden">
+        <div class="section-head" style="margin-top:0;">
+          <h2>联赛积分榜与近期赛程</h2>
+          <span style="font-size:12.5px;color:var(--muted);">Tabular-Nums 等宽数字对齐</span>
+        </div>
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr><th>排名</th><th>球队</th><th>赛</th><th>胜/平/负</th><th>净胜球</th><th>积分</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><strong>Northbridge FC</strong></td><td>14</td><td>11 / 2 / 1</td><td>+22</td><td><strong>35</strong></td></tr>
+              <tr><td>2</td><td><strong>Harbor United</strong></td><td>14</td><td>10 / 2 / 2</td><td>+18</td><td><strong>32</strong></td></tr>
+              <tr><td>3</td><td><strong>Crest Athletic</strong></td><td>14</td><td>8 / 4 / 2</td><td>+11</td><td><strong>28</strong></td></tr>
+              <tr><td>4</td><td><strong>Riverdale City</strong></td><td>14</td><td>7 / 3 / 4</td><td>+5</td><td><strong>24</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PAGE: ARTICLES -->
+      <div id="page-articles" class="hidden">
+        <div class="section-head" style="margin-top:0;">
+          <h2>体育资讯流与专题版式</h2>
+          <span style="font-size:12.5px;color:var(--muted);">纯 CSS Grid 响应式排版</span>
+        </div>
+        <div class="cards3">
+          <article class="card">
+            <span class="tag">深度数据</span>
+            <h3>为什么轻量体育门户需要克制的配色系统？</h3>
+            <p>过多高饱和度色块会削弱比分和赛程的阅读速度。将 85% 面积留给干净的中性底色，仅把高亮色留给 LIVE 状态与主 CTA。</p>
+          </article>
+          <article class="card">
+            <span class="tag">组件规范</span>
+            <h3>一套 Design Token 同步桌面端与手机端</h3>
+            <p>交付物含完整静态 HTML/CSS 切图规范、Figma/变量色板、按钮/卡片/表格状态（Hover/Active/Empty），开发拿来即用。</p>
+          </article>
+          <article class="card">
+            <span class="tag">合作方式</span>
+            <h3>支持几小时内先出首版首页设计稿</h3>
+            <p>确认贵站核心页面清单（首页 / 赛程 / 详情）与参考风格后，可快速交付可点击预览的静态页面与设计规范。</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- DESIGN TOKENS SPEC -->
+      <div class="token-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <strong>交付前端的 CSS Design Token 规范（实时随上方主题切换）</strong>
+          <span id="copy-msg" style="font-size:12px;color:var(--badge);"></span>
+        </div>
+        <pre id="token-pre"></pre>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const THEMES = {
+    swiss: { name: '极简编辑风', bg: '#f6f7f9', surface: '#ffffff', ink: '#0f172a', accent: '#0ea5e9', radius: '14px' },
+    arena: { name: '职业赛场风', bg: '#090d16', surface: '#111827', ink: '#f8fafc', accent: '#f59e0b', radius: '10px' },
+    club:  { name: '现代俱乐部风', bg: '#fafaf9', surface: '#ffffff', ink: '#18181b', accent: '#e11d48', radius: '20px' },
+  };
+  const renderTokens = (key) => {
+    const t = THEMES[key] || THEMES.swiss;
+    const css = `:root {\n  /* ${t.name} */\n  --bg: ${t.bg};\n  --surface: ${t.surface};\n  --ink: ${t.ink};\n  --accent: ${t.accent};\n  --radius: ${t.radius};\n}`;
+    document.getElementById('token-pre').textContent = css;
+  };
+  renderTokens('swiss');
+
+  document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-theme-btn]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const k = btn.dataset.themeBtn;
+      if (k === 'swiss') document.body.removeAttribute('data-theme');
+      else document.body.setAttribute('data-theme', k);
+      renderTokens(k);
+    });
+  });
+
+  document.getElementById('vp-desktop').addEventListener('click', (e) => {
+    document.getElementById('viewport').classList.remove('mobile');
+    e.target.classList.add('active');
+    document.getElementById('vp-mobile').classList.remove('active');
+  });
+  document.getElementById('vp-mobile').addEventListener('click', (e) => {
+    document.getElementById('viewport').classList.add('mobile');
+    e.target.classList.add('active');
+    document.getElementById('vp-desktop').classList.remove('active');
+  });
+
+  document.querySelectorAll('.nav-link[data-page]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-link[data-page]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['home', 'schedule', 'articles'].forEach((p) => {
+        document.getElementById('page-' + p).classList.toggle('hidden', p !== btn.dataset.page);
+      });
+    });
+  });
+
+  document.getElementById('btn-copy-tokens').addEventListener('click', async () => {
+    const txt = document.getElementById('token-pre').textContent;
+    try {
+      await navigator.clipboard.writeText(txt);
+      document.getElementById('copy-msg').textContent = '已复制 Design Token！';
+    } catch {
+      document.getElementById('copy-msg').textContent = '请直接框选下方代码块复制';
+    }
+  });
+})();
+</script>
+</body>
+</html>
